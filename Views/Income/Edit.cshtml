@@ -1,0 +1,38 @@
+﻿@model ExpenseManagementSystem.Models.Income
+
+<h3>Edit Income</h3>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-2">
+        <input asp-for="Amount" class="form-control" type="number" step="0.01" required />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <select asp-for="Category" class="form-select" required>
+            <option value="">Select Category</option>
+            <option selected="@Model.Category == " Salary"">Salary</option>
+            <option selected="@Model.Category == " Business"">Business</option>
+            <option selected="@Model.Category == " Freelance"">Freelance</option>
+            <option selected="@Model.Category == " Investment"">Investment</option>
+            <option selected="@Model.Category == " Bonus"">Bonus</option>
+            <option selected="@Model.Category == " Gift"">Gift</option>
+        </select>
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Update Income</button>
+</form>
+
+<a asp-action="Index" class="btn btn-secondary mt-2 w-100">Back to Incomes</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,71 @@
+﻿@model List<ExpenseManagementSystem.Models.Income>
+
+@{
+    ViewData["Title"] = "Your Incomes";
+}
+
+<h3>Your Incomes</h3>
+
+<!-- Success Alert -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div id="successAlert" class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<!-- Add New Income Button -->
+<a asp-action="Create" class="btn btn-success mb-3 w-100">Add New Income</a>
+
+<!-- Incomes Table -->
+<table class="table table-striped">
+    <thead class="table-success">
+        <tr>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var income in Model)
+            {
+                <tr>
+                    <td>@($"E{income.Amount:N2}")</td>
+                    <td>@income.Category</td>
+                    <td>@income.Description</td>
+                    <td>@income.Date.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@income.Id" class="btn btn-primary btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@income.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center">No incomes recorded</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        // Auto hide the success alert after 3 seconds
+        window.addEventListener('DOMContentLoaded', (event) => {
+            const alert = document.getElementById('successAlert');
+            if (alert) {
+                setTimeout(() => {
+                    alert.classList.remove('show');
+                    alert.classList.add('hide');
+                }, 3000); // 3 seconds
+            }
+        });
+    </script>
+}
